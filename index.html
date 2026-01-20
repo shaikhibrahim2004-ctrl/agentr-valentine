@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Riha ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #F7F7F7;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #8B0000, #0E0E0E, #B11226);
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+@keyframes gradientMove {0% { background-position:0% 50%; }50% { background-position:100% 50%; }100% { background-position:0% 50%; }}
+.container { max-width: 420px; animation: fadeIn 1.5s ease forwards; }
+@keyframes fadeIn {from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);}}
+h1,h2 { font-family: 'Playfair Display', serif; }
+.opening { font-size: 1.3rem; margin-bottom: 25px; }
+.slideshow { width:100%; height:220px; border-radius:16px; margin:20px 0; position:relative; }
+.slideshow img { width:100%; height:100%; border-radius:16px; position:absolute; top:0; left:0; display:none; object-fit:cover; }
+.caption { font-size:0.85rem; opacity:0.85; margin-bottom:25px; }
+.text { font-size:0.95rem; line-height:1.6; margin-bottom:30px; }
+.question { font-size:1.4rem; margin-bottom:25px; }
+button { background:#8B0000; border:2px solid #D4AF37; color:#F7F7F7; padding:14px 30px; border-radius:30px; font-size:1rem; cursor:pointer; transition:all 0.3s ease; box-shadow:0 0 15px rgba(212,175,55,0.4);}
+button:hover { transform: scale(1.05); }
+.small { font-size:0.7rem; margin-top:10px; opacity:0.7; }
+.hidden { display:none; }
+audio { display:none; }
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<div class="container" id="main">
+  <div class="opening">
+    Some love stories are loud.<br><br>
+    Ours learned how to whisper,<br>
+    across distance.
+  </div>
+
+  <!-- Slideshow Section -->
+  <div class="slideshow" id="slideshow"></div>
+
+  <div class="caption">Every version of us led me here.</div>
+
+  <div class="text">
+    Riha,<br><br>
+    We’ve celebrated days apart.<br>
+    We’ve laughed through screens.<br>
+    We’ve held each other with words when hands weren’t enough.<br><br>
+    But there’s one thing I never want distance to take away—<br>
+    asking you… properly.
+  </div>
+
+  <div class="question">
+    Riha Waqas,<br>
+    will you be my Valentine?
+  </div>
+
+  <button onclick="handleYes()">Yes, I’m Yours ❤️</button>
+  <div class="small">Click only if you mean forever things.</div>
+</div>
+
+<div class="container hidden" id="after">
+  <h2>For My Forever Valentine ❤️</h2>
+
+  <p style="margin-top:20px; line-height:1.7; font-size:0.95rem;">
+    My Riha 💕,<br><br>
+
+    I know life has been busy for both of us these past months…  
+    deadlines, responsibilities, distance —  
+    yet somehow, in the middle of everything,  
+    we never stopped choosing each other. 🤍<br><br>
+
+    Even on the hardest days,  
+    I promise I will always be here for you —  
+    in your worries, in your fears,  
+    and in every dream you’re brave enough to chase. 🌙✨<br><br>
+
+    This is our <strong>fourth Valentine</strong> together…  
+    and honestly, time flew so fast  
+    it doesn’t even feel like years have passed. ⏳❤️  
+    It just feels like… us, continuing a story we never want to end.<br><br>
+
+    I can’t wait for the day — very soon, Inshallah —  
+    when we won’t be celebrating through screens anymore…  
+    but as husband and wife,  
+    side by side, hand in hand,  
+    loving each other even more than we do today. 💍🥹<br><br>
+
+    Until that day comes,  
+    know this —  
+    every version of my future has you in it.  
+    Always. Forever. 💖💖💖
+  </p>
+
+  <div style="margin-top:25px; font-size:1.1rem;">
+    Yours, in every lifetime 💘<br>
+    — Ibrahim
+  </div>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Music trigger
+let musicStarted = false;
+function startMusic() {
+  if (!musicStarted) {
+    document.getElementById('bgMusic').play();
+    musicStarted = true;
+  }
+}
+
+// Automatic Slideshow from folder images
+const slideshow = document.getElementById("slideshow");
+const imageFiles = [
+  "Images/Image 1.jpg",
+  "Images/Image 2.jpg",
+  "Images/Image 3.jpg",
+  "Images/Image 4.jpg",
+  "Images/Image 5.jpg",
+  "Images/Image 6.jpg",
+  "Images/Image 7.jpg",
+  "Images/Image 8.jpg",
+  "Images/Image 9.jpg",
+  "Images/Image 10.jpg"
+];
+
+imageFiles.forEach(src => {
+  const img = document.createElement("img");
+  img.src = src;
+  slideshow.appendChild(img);
+});
+let slideIndex = 0;
+const slides = slideshow.getElementsByTagName("img");
+for(let i=1; i<slides.length; i++) slides[i].style.display = "none";
+
+function showSlides() {
+  for(let i=0;i<slides.length;i++) slides[i].style.display="none";
+  slideIndex++;
+  if(slideIndex>slides.length) slideIndex=1;
+  slides[slideIndex-1].style.display="block";
+  setTimeout(showSlides, 4000);
+}
+showSlides();
+
+// YES Button Logic
+function handleYes() {
+  document.getElementById('main').classList.add('hidden');
+  document.getElementById('after').classList.remove('hidden');
+
+  // WHATSAPP WEBHOOK PLACEHOLDER
+  // fetch("YOUR_WEBHOOK_URL");
+}
+</script>
+
+</body>
+</html>
